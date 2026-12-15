@@ -1,0 +1,1240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRITE YOUR DAY</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#fff;
+  --paper:#fff;
+  --text:#000;
+  --muted:#666;
+  --border:#e8e4e4;
+  --accent:#d9aab9;
+}
+
+body.dark {
+  --bg:#191919;
+  --paper:#222;
+  --text:#fff;
+  --muted:#bbb;
+  --border:#444;
+  --accent:#c18da1;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Times New Roman",serif;
+  font-size:16px;
+}
+
+button,input,textarea,select {
+  font-family:"Times New Roman",serif;
+  color:var(--text);
+}
+
+button { cursor:pointer; }
+
+h1,h2,h3 {
+  font-family:"Cormorant Garamond","Times New Roman",serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+/* INTRO */
+
+#intro {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.intro-title {
+  font-size:34px;
+  text-align:center;
+  margin:0 0 20px;
+}
+
+.enter-btn {
+  background:transparent;
+  border:1px solid var(--accent);
+  padding:8px 24px;
+  border-radius:3px;
+  font-size:15px;
+}
+
+/* HOME */
+
+#app {
+  display:none;
+  min-height:100vh;
+  padding:20px 16px 85px;
+}
+
+.home-panel {
+  max-width:460px;
+  margin:28px auto;
+  padding:23px 17px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  position:relative;
+}
+
+.home-panel::before {
+  content:"";
+  position:absolute;
+  top:-1px;
+  right:20px;
+  width:13px;
+  height:25px;
+  background:var(--accent);
+}
+
+.home-title {
+  font-size:25px;
+  text-align:left;
+  margin:0 0 22px;
+}
+
+.home-card {
+  border:1px solid var(--border);
+  padding:13px;
+  margin-bottom:11px;
+  cursor:pointer;
+}
+
+.home-card h3 {
+  font-size:19px;
+  margin:0 0 5px;
+}
+
+.home-card p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  padding:10px;
+  background:var(--paper);
+  border-top:1px solid var(--border);
+  z-index:5;
+}
+
+.nav-btn {
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-size:21px;
+}
+
+.nav-btn.active { color:var(--accent); }
+
+/* INNER PAGES */
+
+#subpage {
+  display:none;
+  max-width:620px;
+  margin:auto;
+  padding:15px 0 85px;
+}
+
+.back-btn {
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-size:15px;
+  padding:8px 0 18px;
+}
+
+.section-title {
+  font-size:25px;
+  margin:0 0 12px;
+}
+
+.small-intro {
+  color:var(--muted);
+  font-size:15px;
+  margin:0 0 17px;
+}
+
+/* WRITING */
+
+.editor {
+  display:block;
+  width:100%;
+  min-height:70vh;
+  padding:8px 2px;
+  border:none;
+  outline:none;
+  resize:vertical;
+  background:transparent;
+  color:var(--text);
+  font-family:"Times New Roman",serif;
+  font-size:18px;
+  line-height:1.7;
+}
+
+.letter-editor {
+  display:block;
+  width:100%;
+  min-height:230px;
+  padding:12px 2px;
+  border:none;
+  border-bottom:1px solid var(--border);
+  outline:none;
+  resize:vertical;
+  background:transparent;
+  color:var(--text);
+  font-family:"Times New Roman",serif;
+  font-size:18px;
+  line-height:1.7;
+}
+
+.field {
+  display:block;
+  width:100%;
+  padding:10px;
+  margin:8px 0 13px;
+  border:1px solid var(--border);
+  border-radius:2px;
+  background:var(--paper);
+  font-size:15px;
+}
+
+.action-btn {
+  background:transparent;
+  border:1px solid var(--accent);
+  padding:8px 13px;
+  margin:6px 4px 6px 0;
+  border-radius:2px;
+  font-size:14px;
+}
+
+.page-toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.page-date {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* SAVED DIARY CARDS */
+
+.pages-list {
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.page-card {
+  min-height:95px;
+  border:1px solid var(--border);
+  padding:15px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+
+.page-card h3 {
+  font-size:18px;
+  margin:0;
+}
+
+.page-card:active {
+  border-color:var(--accent);
+}
+
+.diary-page {
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+  margin-bottom:15px;
+}
+
+.diary-page-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:14px;
+  padding:8px 0;
+}
+
+.delete-page-btn {
+  background:transparent;
+  border:1px solid var(--border);
+  padding:5px 9px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.letter-card,.recap-card {
+  border:1px solid var(--border);
+  padding:13px;
+  margin:11px 0;
+  overflow-wrap:anywhere;
+}
+
+.letter-card h3,.recap-card h3 {
+  font-size:20px;
+  margin:0 0 7px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.saved-text {
+  white-space:pre-wrap;
+  line-height:1.6;
+  font-size:16px;
+}
+
+/* SETTINGS */
+
+.setting-group {
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.setting-group h3 {
+  font-size:20px;
+  margin:0 0 9px;
+}
+
+.option-btn {
+  padding:7px 11px;
+  margin:3px;
+  background:transparent;
+  border:1px solid var(--border);
+  font-size:14px;
+}
+
+.option-btn.selected {
+  border-color:var(--accent);
+  background:rgba(217,170,185,.12);
+}
+
+/* PIN */
+
+#pinOverlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:var(--bg);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.pin-box {
+  width:100%;
+  max-width:300px;
+  text-align:center;
+}
+
+.pin-box input {
+  text-align:center;
+  letter-spacing:5px;
+}
+
+@media(min-width:700px) {
+  #app,#subpage {
+    padding-left:22px;
+    padding-right:22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h1 class="intro-title">WRITE YOUR DAY</h1>
+  <button class="enter-btn" onclick="enterApp()">ENTER</button>
+</div>
+
+<div id="app">
+
+  <div id="home">
+    <div class="home-panel">
+      <h1 class="home-title">DIARY</h1>
+
+      <div class="home-card" onclick="openSection('letters')">
+        <h3>LETTERS</h3>
+        <p>Write a letter to your future self.</p>
+      </div>
+
+      <div class="home-card" onclick="openSection('pages')">
+        <h3>PAGES</h3>
+        <p>A little space for your everyday thoughts.</p>
+      </div>
+
+      <div class="home-card" onclick="openSection('recap')">
+        <h3>MY RECAP</h3>
+        <p>Look back on the moments you've written about.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="subpage">
+
+    <button class="back-btn" onclick="goHome()">← BACK</button>
+
+    <!-- PAGES -->
+
+    <div id="pagesArea" style="display:none">
+
+      <!-- DIARY LIST -->
+
+      <div id="diaryListArea">
+        <h2 class="section-title">YOUR DIARIES</h2>
+
+        <button class="action-btn" onclick="addNewDiary()">
+          + ADD DIARY
+        </button>
+
+        <div id="pagesList" class="pages-list"></div>
+      </div>
+
+      <!-- DIARY WRITING -->
+
+      <div id="diaryEditorArea" style="display:none">
+
+        <h2 class="section-title">MY DIARY</h2>
+
+        <div class="page-toolbar">
+          <span class="page-date" id="pageDate"></span>
+          <button class="action-btn" onclick="saveDiary(true)">
+            SAVE
+          </button>
+        </div>
+
+        <div id="pageSheets"></div>
+
+        <button class="action-btn" onclick="addNewPage()">
+          + ADD PAGE
+        </button>
+
+        <button class="action-btn" onclick="deleteCurrentDiary()">
+          DELETE DIARY
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- LETTERS -->
+
+    <div id="lettersArea" style="display:none">
+      <h2 class="section-title">LETTERS</h2>
+      <p class="small-intro">WRITE A LETTER TO YOUR FUTURE YOU.</p>
+
+      <input id="letterTitle" class="field"
+        placeholder="" aria-label="Letter title">
+
+      <label for="unlockDate">CHOOSE THE UNLOCK DATE</label>
+      <input id="unlockDate" class="field" type="date">
+
+      <textarea id="letterContent"
+        class="letter-editor"
+        placeholder=""
+        aria-label="Letter content"></textarea>
+
+      <button class="action-btn" onclick="saveLetter()">LOCK LETTER</button>
+
+      <h2 class="section-title" style="margin-top:25px">YOUR LETTERS</h2>
+      <div id="lettersList"></div>
+    </div>
+
+    <!-- RECAP -->
+
+    <div id="recapArea" style="display:none">
+      <h2 class="section-title">MY RECAP</h2>
+
+      <label for="recapType">VIEW</label>
+      <select id="recapType" class="field" onchange="updateRecapDates()">
+        <option value="week">WEEKLY</option>
+        <option value="month">MONTHLY</option>
+        <option value="year">YEARLY</option>
+        <option value="custom">CUSTOM DATES</option>
+      </select>
+
+      <div id="customDates" style="display:none">
+        <label for="fromDate">FROM</label>
+        <input type="date" id="fromDate" class="field">
+        <label for="toDate">TO</label>
+        <input type="date" id="toDate" class="field">
+      </div>
+
+      <button class="action-btn" onclick="showRecap()">SHOW ENTRIES</button>
+      <div id="recapResults"></div>
+    </div>
+
+    <!-- SETTINGS -->
+
+    <div id="settingsArea" style="display:none">
+      <h2 class="section-title">SETTINGS</h2>
+
+      <div class="setting-group">
+        <h3>WRITING FONT</h3>
+        <button class="option-btn" onclick="setFont('classic')">CLASSIC</button>
+      </div>
+
+      <div class="setting-group">
+        <h3>THEME</h3>
+        <button class="option-btn" onclick="setTheme('light')">LIGHT</button>
+        <button class="option-btn" onclick="setTheme('dark')">DARK</button>
+      </div>
+
+      <div class="setting-group">
+        <h3>WRITING SIZE</h3>
+        <button class="option-btn" onclick="setSize('17px')">SMALL</button>
+        <button class="option-btn" onclick="setSize('19px')">MEDIUM</button>
+        <button class="option-btn" onclick="setSize('23px')">LARGE</button>
+      </div>
+
+      <div class="setting-group">
+        <h3>EXPORT</h3>
+        <p class="muted">ONLY LETTERS WILL BE EXPORTED. DIARY PAGES WILL NOT BE INCLUDED.</p>
+        <button class="action-btn" onclick="exportLetters()">EXPORT LETTERS</button>
+      </div>
+
+      <div class="setting-group">
+        <h3>DELETE DATA</h3>
+        <button class="action-btn" onclick="deletePages()">DELETE DIARY PAGES</button>
+        <button class="action-btn" onclick="deleteLetters()">DELETE LETTERS</button>
+      </div>
+
+      <div class="setting-group">
+        <h3>PIN LOCK</h3>
+        <p class="muted">SET A PIN FOR A BASIC APP LOCK.</p>
+        <input id="newPin" class="field" type="password"
+          inputmode="numeric" maxlength="6"
+          placeholder="ENTER 4–6 DIGIT PIN">
+        <button class="action-btn" onclick="setPin()">SET PIN</button>
+        <button class="action-btn" onclick="removePin()">REMOVE PIN</button>
+        <button class="action-btn" onclick="lockNow()">LOCK NOW</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="openSection('pages')" aria-label="Pages">⌑</button>
+    <button class="nav-btn" onclick="openSection('letters')" aria-label="Letters">♡</button>
+    <button class="nav-btn" onclick="openSection('settings')" aria-label="Settings">⚙</button>
+  </div>
+
+</div>
+
+<div id="pinOverlay">
+  <div class="pin-box">
+    <h2 class="section-title">WELCOME BACK</h2>
+    <p class="muted">ENTER YOUR PIN TO CONTINUE.</p>
+    <input id="pinInput" class="field"
+      type="password" inputmode="numeric"
+      maxlength="6" placeholder="PIN">
+    <button class="action-btn" onclick="checkPin()">UNLOCK</button>
+    <p id="pinError" class="muted"></p>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentDiaryId = null;
+
+/* DATE */
+
+function dateString(date) {
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function formatDate(date) {
+  return new Date(date+"T12:00:00").toLocaleDateString("en-IN",{
+    day:"numeric",month:"long",year:"numeric"
+  });
+}
+
+/* DIARY STORAGE */
+
+function getDiaries() {
+  try {
+    let diaries=JSON.parse(localStorage.getItem("diaryBooks") || "null");
+
+    if (Array.isArray(diaries)) return diaries;
+
+    // Keep and migrate the old diary pages.
+    const oldPages=JSON.parse(localStorage.getItem("diaryPages") || "{}");
+
+    diaries=Object.entries(oldPages).map(([date,text],index)=>({
+      id:"old-"+date+"-"+index,
+      date:date,
+      pages:[text || ""]
+    }));
+
+    localStorage.setItem("diaryBooks",JSON.stringify(diaries));
+    return diaries;
+
+  } catch {
+    return [];
+  }
+}
+
+function saveDiaries(diaries) {
+  localStorage.setItem("diaryBooks",JSON.stringify(diaries));
+}
+
+function getCurrentDiary() {
+  return getDiaries().find(d=>d.id===currentDiaryId);
+}
+
+/* APP */
+
+function enterApp() {
+  if (localStorage.getItem("diaryPin")) {
+    $("pinOverlay").style.display="flex";
+    $("intro").style.display="none";
+  } else {
+    $("intro").style.display="none";
+    $("app").style.display="block";
+  }
+}
+
+function checkPin() {
+  if ($("pinInput").value === localStorage.getItem("diaryPin")) {
+    $("pinOverlay").style.display="none";
+    $("app").style.display="block";
+    $("pinInput").value="";
+    $("pinError").textContent="";
+  } else {
+    $("pinError").textContent="INCORRECT PIN. TRY AGAIN.";
+  }
+}
+
+/* NAVIGATION */
+
+function openSection(section) {
+  $("home").style.display="none";
+  $("subpage").style.display="block";
+
+  ["pagesArea","lettersArea","recapArea","settingsArea"].forEach(id=>{
+    $(id).style.display="none";
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+
+  if (section==="pages") {
+    $("pagesArea").style.display="block";
+    document.querySelectorAll(".nav-btn")[0].classList.add("active");
+
+    showDiaryList();
+  }
+
+  if (section==="letters") {
+    $("lettersArea").style.display="block";
+    document.querySelectorAll(".nav-btn")[1].classList.add("active");
+    renderLetters();
+  }
+
+  if (section==="recap") {
+    $("recapArea").style.display="block";
+    showRecap();
+  }
+
+  if (section==="settings") {
+    $("settingsArea").style.display="block";
+    document.querySelectorAll(".nav-btn")[2].classList.add("active");
+    refreshSettings();
+  }
+}
+
+function goHome() {
+  if ($("diaryEditorArea").style.display!=="none") {
+    saveDiaryData();
+    showDiaryList();
+  }
+
+  $("subpage").style.display="none";
+  $("home").style.display="block";
+}
+
+/* DIARY LIST */
+
+function showDiaryList() {
+  $("diaryListArea").style.display="block";
+  $("diaryEditorArea").style.display="none";
+  renderDiaries();
+}
+
+function renderDiaries() {
+  const list=$("pagesList");
+  const diaries=getDiaries();
+
+  list.innerHTML="";
+
+  if (!diaries.length) {
+    list.textContent="NO DIARIES YET.";
+    return;
+  }
+
+  diaries.sort((a,b)=>b.date.localeCompare(a.date));
+
+  diaries.forEach(diary=>{
+    const card=document.createElement("div");
+    card.className="page-card";
+    card.onclick=()=>openDiary(diary.id);
+
+    const heading=document.createElement("h3");
+    heading.textContent=formatDate(diary.date);
+
+    card.appendChild(heading);
+    list.appendChild(card);
+  });
+}
+
+/* ADD DIARY */
+
+function addNewDiary() {
+  const today=dateString(new Date());
+  const diaries=getDiaries();
+
+  // One diary for each day.
+  const existing=diaries.find(d=>d.date===today);
+
+  if (existing) {
+    openDiary(existing.id);
+    return;
+  }
+
+  const diary={
+    id:"diary-"+Date.now(),
+    date:today,
+    pages:[""]
+  };
+
+  diaries.push(diary);
+  saveDiaries(diaries);
+
+  openDiary(diary.id);
+}
+
+/* OPEN DIARY */
+
+function openDiary(id) {
+  currentDiaryId=id;
+
+  $("diaryListArea").style.display="none";
+  $("diaryEditorArea").style.display="block";
+
+  renderDiaryEditor();
+}
+
+/* SHOW WRITING PAGES */
+
+function renderDiaryEditor() {
+  const diary=getCurrentDiary();
+  if (!diary) return;
+
+  $("pageDate").textContent=formatDate(diary.date);
+
+  const container=$("pageSheets");
+  container.innerHTML="";
+
+  if (!diary.pages || diary.pages.length===0) {
+    diary.pages=[""];
+    saveDiaries(getDiaries());
+  }
+
+  diary.pages.forEach((page,index)=>{
+    const wrapper=document.createElement("div");
+    wrapper.className="diary-page";
+
+    const heading=document.createElement("div");
+    heading.className="diary-page-heading";
+
+    const pageNumber=document.createElement("span");
+    pageNumber.textContent="PAGE "+(index+1);
+
+    const remove=document.createElement("button");
+    remove.className="delete-page-btn";
+    remove.textContent="DELETE PAGE";
+    remove.onclick=()=>deleteDiaryPage(index);
+
+    heading.append(pageNumber,remove);
+
+    const editor=document.createElement("textarea");
+    editor.className="editor";
+    editor.placeholder="Write your thoughts here...";
+    editor.spellcheck=false;
+    editor.value=page || "";
+    editor.style.fontSize=localStorage.getItem("diarySize") || "18px";
+
+    editor.addEventListener("input",()=>{
+      updateDiaryPage(index,editor.value);
+    });
+
+    wrapper.append(heading,editor);
+    container.append(wrapper);
+  });
+}
+
+/* SAVE WRITING AUTOMATICALLY */
+
+function updateDiaryPage(index,value) {
+  const diaries=getDiaries();
+  const diary=diaries.find(d=>d.id===currentDiaryId);
+
+  if (!diary) return;
+
+  diary.pages[index]=value;
+  saveDiaries(diaries);
+}
+
+/* SAVE DIARY */
+
+function saveDiary(closeAfter=false) {
+  saveDiaryData();
+
+  if (closeAfter) {
+    showDiaryList();
+    alert("YOUR DIARY HAS BEEN SAVED.");
+  }
+}
+
+function saveDiaryData() {
+  const diaries=getDiaries();
+  const diary=diaries.find(d=>d.id===currentDiaryId);
+
+  if (!diary) return;
+
+  const editors=$("pageSheets").querySelectorAll("textarea");
+
+  editors.forEach((editor,index)=>{
+    diary.pages[index]=editor.value;
+  });
+
+  saveDiaries(diaries);
+}
+
+/* ADD PAGE */
+
+function addNewPage() {
+  saveDiaryData();
+
+  const diaries=getDiaries();
+  const diary=diaries.find(d=>d.id===currentDiaryId);
+
+  if (!diary) return;
+
+  diary.pages.push("");
+  saveDiaries(diaries);
+
+  renderDiaryEditor();
+
+  const editors=$("pageSheets").querySelectorAll("textarea");
+  const last=editors[editors.length-1];
+
+  if (last) {
+    last.focus();
+    last.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+
+/* DELETE ONE PAGE */
+
+function deleteDiaryPage(index) {
+  if (!confirm("DELETE THIS PAGE?")) return;
+
+  saveDiaryData();
+
+  const diaries=getDiaries();
+  const diary=diaries.find(d=>d.id===currentDiaryId);
+
+  if (!diary) return;
+
+  diary.pages.splice(index,1);
+
+  // Keep one empty page if all pages are deleted.
+  if (diary.pages.length===0) {
+    diary.pages=[""];
+  }
+
+  saveDiaries(diaries);
+  renderDiaryEditor();
+}
+
+/* DELETE WHOLE DIARY */
+
+function deleteCurrentDiary() {
+  if (!confirm("PERMANENTLY DELETE THIS ENTIRE DIARY?")) return;
+
+  const diaries=getDiaries().filter(d=>d.id!==currentDiaryId);
+
+  saveDiaries(diaries);
+  currentDiaryId=null;
+
+  showDiaryList();
+}
+
+/* LETTERS */
+
+function getLetters() {
+  try {
+    return JSON.parse(localStorage.getItem("diaryLetters") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveLetter() {
+  const title=$("letterTitle").value.trim() || "UNTITLED LETTER";
+  const content=$("letterContent").value.trim();
+  const date=$("unlockDate").value;
+
+  if (!content) {
+    alert("WRITE YOUR LETTER FIRST.");
+    return;
+  }
+
+  if (!date) {
+    alert("PLEASE CHOOSE AN UNLOCK DATE.");
+    return;
+  }
+
+  const letters=getLetters();
+  letters.push({id:Date.now(),title,content,date});
+
+  localStorage.setItem("diaryLetters",JSON.stringify(letters));
+
+  $("letterTitle").value="";
+  $("letterContent").value="";
+  $("unlockDate").value="";
+
+  renderLetters();
+  alert("YOUR LETTER HAS BEEN SAVED.");
+}
+
+function renderLetters() {
+  const letters=getLetters();
+  const today=dateString(new Date());
+  const list=$("lettersList");
+
+  list.innerHTML="";
+
+  if (!letters.length) {
+    list.textContent="NO LETTERS YET.";
+    return;
+  }
+
+  letters.sort((a,b)=>a.date.localeCompare(b.date));
+
+  letters.forEach(letter=>{
+    const card=document.createElement("div");
+    card.className="letter-card";
+
+    const heading=document.createElement("h3");
+    heading.textContent=letter.title.toUpperCase();
+
+    const date=document.createElement("p");
+    date.className="muted";
+    date.textContent="UNLOCK DATE: "+letter.date;
+
+    card.append(heading,date);
+
+    if (letter.date>today) {
+      const locked=document.createElement("p");
+      locked.className="muted";
+      locked.textContent="🔒 THIS LETTER IS STILL LOCKED.";
+      card.append(locked);
+    } else {
+      const content=document.createElement("p");
+      content.className="saved-text";
+      content.textContent=letter.content;
+      card.append(content);
+    }
+
+    const remove=document.createElement("button");
+    remove.className="action-btn";
+    remove.textContent="DELETE";
+    remove.onclick=()=>deleteLetter(letter.id);
+    card.append(remove);
+
+    list.append(card);
+  });
+}
+
+function deleteLetter(id) {
+  if (!confirm("DELETE THIS LETTER?")) return;
+
+  localStorage.setItem("diaryLetters",JSON.stringify(
+    getLetters().filter(letter=>letter.id!==id)
+  ));
+
+  renderLetters();
+}
+
+/* RECAP */
+
+function updateRecapDates() {
+  $("customDates").style.display=
+    $("recapType").value==="custom"?"block":"none";
+}
+
+function showRecap() {
+  const diaries=getDiaries();
+  const results=$("recapResults");
+  results.innerHTML="";
+
+  const type=$("recapType").value;
+  const today=new Date();
+  let start,end;
+
+  if (type==="custom") {
+    start=$("fromDate").value;
+    end=$("toDate").value;
+
+    if (!start || !end || start>end) {
+      results.textContent="CHOOSE A VALID DATE RANGE.";
+      return;
+    }
+  } else if (type==="week") {
+    const monday=new Date(today);
+    monday.setDate(today.getDate()-((today.getDay()+6)%7));
+    start=dateString(monday);
+    end=dateString(today);
+  } else if (type==="month") {
+    start=dateString(new Date(today.getFullYear(),today.getMonth(),1));
+    end=dateString(today);
+  } else {
+    start=dateString(new Date(today.getFullYear(),0,1));
+    end=dateString(today);
+  }
+
+  const entries=diaries
+    .filter(d=>d.date>=start && d.date<=end)
+    .sort((a,b)=>b.date.localeCompare(a.date));
+
+  if (!entries.length) {
+    results.textContent="NO DIARY ENTRIES IN THIS PERIOD.";
+    return;
+  }
+
+  entries.forEach(diary=>{
+    const card=document.createElement("div");
+    card.className="recap-card";
+
+    const heading=document.createElement("h3");
+    heading.textContent=formatDate(diary.date);
+
+    card.append(heading);
+
+    diary.pages.forEach((text,index)=>{
+      if (!text.trim()) return;
+
+      const content=document.createElement("p");
+      content.className="saved-text";
+      content.textContent=text;
+      card.append(content);
+    });
+
+    results.append(card);
+  });
+}
+
+/* SETTINGS */
+
+function setFont(font) {
+  localStorage.setItem("diaryFont",font);
+  refreshSettings();
+}
+
+function setTheme(theme) {
+  document.body.classList.toggle("dark",theme==="dark");
+  localStorage.setItem("diaryTheme",theme);
+  refreshSettings();
+}
+
+function setSize(size) {
+  document.querySelectorAll(".editor,.letter-editor").forEach(el=>{
+    el.style.fontSize=size;
+  });
+
+  localStorage.setItem("diarySize",size);
+  refreshSettings();
+}
+
+function refreshSettings() {
+  const theme=localStorage.getItem("diaryTheme") || "light";
+  const size=localStorage.getItem("diarySize") || "18px";
+
+  document.body.classList.toggle("dark",theme==="dark");
+
+  document.querySelectorAll(".editor,.letter-editor").forEach(el=>{
+    el.style.fontSize=size;
+  });
+
+  document.querySelectorAll(".setting-group").forEach(group=>{
+    group.querySelectorAll(".option-btn").forEach(button=>{
+      button.classList.remove("selected");
+    });
+  });
+
+  const groups=document.querySelectorAll(".setting-group");
+  const themeIndex=theme==="dark"?1:0;
+  const sizeIndex={"17px":0,"19px":1,"23px":2}[size];
+
+  groups[1]?.querySelectorAll(".option-btn")[themeIndex]?.classList.add("selected");
+  groups[2]?.querySelectorAll(".option-btn")[sizeIndex]?.classList.add("selected");
+  groups[0]?.querySelector(".option-btn")?.classList.add("selected");
+}
+
+/* EXPORT */
+
+function exportLetters() {
+  const letters=getLetters();
+
+  if (!letters.length) {
+    alert("YOU DON'T HAVE ANY LETTERS TO EXPORT.");
+    return;
+  }
+
+  const content=letters.map(letter=>
+    `${letter.title}\nUNLOCK DATE: ${letter.date}\n\n${letter.content}\n\n----------------------\n`
+  ).join("\n");
+
+  const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="My-Letters.txt";
+  link.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* DELETE ALL DIARIES */
+
+function deletePages() {
+  if (!confirm("PERMANENTLY DELETE ALL DIARY PAGES?")) return;
+
+  localStorage.removeItem("diaryBooks");
+  localStorage.removeItem("diaryPages");
+
+  currentDiaryId=null;
+  $("pageSheets").innerHTML="";
+  $("recapResults").innerHTML="";
+
+  showDiaryList();
+  alert("DIARY PAGES DELETED.");
+}
+
+function deleteLetters() {
+  if (!confirm("PERMANENTLY DELETE ALL LETTERS?")) return;
+
+  localStorage.removeItem("diaryLetters");
+  renderLetters();
+  alert("LETTERS DELETED.");
+}
+
+/* PIN */
+
+function setPin() {
+  const pin=$("newPin").value.trim();
+
+  if (!/^\d{4,6}$/.test(pin)) {
+    alert("PLEASE ENTER A PIN WITH 4 TO 6 DIGITS.");
+    return;
+  }
+
+  localStorage.setItem("diaryPin",pin);
+  $("newPin").value="";
+  alert("PIN HAS BEEN SET.");
+}
+
+function removePin() {
+  const existing=localStorage.getItem("diaryPin");
+
+  if (!existing) {
+    alert("NO PIN IS CURRENTLY SET.");
+    return;
+  }
+
+  const entered=prompt("ENTER YOUR CURRENT PIN TO REMOVE IT.");
+
+  if (entered===existing) {
+    localStorage.removeItem("diaryPin");
+    alert("PIN REMOVED.");
+  } else {
+    alert("INCORRECT PIN.");
+  }
+}
+
+function lockNow() {
+  if (!localStorage.getItem("diaryPin")) {
+    alert("SET A PIN FIRST.");
+    return;
+  }
+
+  if ($("diaryEditorArea").style.display!=="none") {
+    saveDiaryData();
+  }
+
+  $("app").style.display="none";
+  $("pinOverlay").style.display="flex";
+}
+
+/* INITIAL SETTINGS */
+
+(function init() {
+  const theme=localStorage.getItem("diaryTheme") || "light";
+  const size=localStorage.getItem("diarySize") || "18px";
+
+  document.body.classList.toggle("dark",theme==="dark");
+
+  updateRecapDates();
+})();
+</script>
+
+</body>
+</html>
