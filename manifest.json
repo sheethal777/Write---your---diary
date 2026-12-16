@@ -1,14 +1,13 @@
-
 {
   "background_color": "#ffffff",
   "dir": "ltr",
   "display": "standalone",
   "name": "Write Your Diary",
+  "short_name": "Write Your Diary",
   "orientation": "any",
   "scope": "/Write---your---diary/",
-  "short_name": "Write Your Diary",
   "start_url": "/Write---your---diary/",
-  "theme_color": "#ffffff",
   "id": "/Write---your---diary/",
-  "description": "Write your daily thoughts, letters to your future self, and view recaps."
+  "theme_color": "#ffffff",
+  "description": "A little space for your everyday thoughts."
 }
