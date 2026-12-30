@@ -358,20 +358,44 @@ h1,h2,h3 {
   letter-spacing:5px;
 }
 
+/* VINTAGE SAVED NOTIFICATION */
+
 #notice {
   display:none;
   position:fixed;
   bottom:75px;
   left:50%;
   transform:translateX(-50%);
-  background:var(--text);
-  color:var(--bg);
-  padding:11px 17px;
-  border-radius:3px;
+  background:var(--paper);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  padding:12px 23px;
   z-index:30;
   max-width:90%;
+  min-width:110px;
   text-align:center;
-  font-size:14px;
+  font-family:"Cormorant Garamond","Times New Roman",serif;
+  font-size:17px;
+  letter-spacing:1.5px;
+  box-shadow:0 4px 18px rgba(0,0,0,.08);
+  animation:noticeAppear .25s ease;
+}
+
+#notice.saved::before {
+  content:"✓ ";
+  color:var(--accent);
+}
+
+@keyframes noticeAppear {
+  from {
+    opacity:0;
+    transform:translate(-50%,8px);
+  }
+  to {
+    opacity:1;
+    transform:translate(-50%,0);
+  }
 }
 
 @media(min-width:700px) {
@@ -421,35 +445,22 @@ h1,h2,h3 {
 
       <div id="diaryListArea">
         <h2 class="section-title">YOUR DIARIES</h2>
-
-        <button class="action-btn" onclick="addNewDiary()">
-          + ADD DIARY
-        </button>
-
+        <button class="action-btn" onclick="addNewDiary()">+ ADD DIARY</button>
         <div id="pagesList" class="pages-list"></div>
       </div>
 
       <div id="diaryEditorArea" style="display:none">
-
         <h2 class="section-title">MY DIARY</h2>
 
         <div class="page-toolbar">
           <span class="page-date" id="pageDate"></span>
-          <button class="action-btn" onclick="saveDiary(true)">
-            SAVE
-          </button>
+          <button class="action-btn" onclick="saveDiary(true)">SAVE</button>
         </div>
 
         <div id="pageSheets"></div>
 
-        <button class="action-btn" onclick="addNewPage()">
-          + ADD PAGE
-        </button>
-
-        <button class="action-btn" onclick="deleteCurrentDiary()">
-          DELETE DIARY
-        </button>
-
+        <button class="action-btn" onclick="addNewPage()">+ ADD PAGE</button>
+        <button class="action-btn" onclick="deleteCurrentDiary()">DELETE DIARY</button>
       </div>
     </div>
 
@@ -457,16 +468,12 @@ h1,h2,h3 {
       <h2 class="section-title">LETTERS</h2>
       <p class="small-intro">WRITE A LETTER TO YOUR FUTURE YOU.</p>
 
-      <input id="letterTitle" class="field"
-        placeholder="" aria-label="Letter title">
+      <input id="letterTitle" class="field" placeholder="" aria-label="Letter title">
 
       <label for="unlockDate">CHOOSE THE UNLOCK DATE</label>
       <input id="unlockDate" class="field" type="date">
 
-      <textarea id="letterContent"
-        class="letter-editor"
-        placeholder=""
-        aria-label="Letter content"></textarea>
+      <textarea id="letterContent" class="letter-editor" placeholder="" aria-label="Letter content"></textarea>
 
       <button class="action-btn" onclick="saveLetter()">LOCK LETTER</button>
 
@@ -519,32 +526,19 @@ h1,h2,h3 {
 
       <div class="setting-group">
         <h3>BACKUP & RESTORE</h3>
-        <p class="muted">
-          BACK UP YOUR DIARIES AND LETTERS TO KEEP A COPY SAFE.
-        </p>
+        <p class="muted">BACK UP YOUR DIARIES AND LETTERS TO KEEP A COPY SAFE.</p>
 
-        <button class="action-btn" onclick="backupAllData()">
-          BACK UP EVERYTHING
-        </button>
+        <button class="action-btn" onclick="backupAllData()">BACK UP EVERYTHING</button>
+        <button class="action-btn" onclick="$('restoreFile').click()">RESTORE BACKUP</button>
 
-        <button class="action-btn"
-          onclick="$('restoreFile').click()">
-          RESTORE BACKUP
-        </button>
-
-        <input type="file" id="restoreFile"
-          accept=".json,application/json"
-          style="display:none"
-          onchange="restoreAllData(event)">
+        <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreAllData(event)">
       </div>
 
       <div class="setting-group">
         <h3>PIN LOCK</h3>
         <p class="muted">SET A PIN FOR A BASIC APP LOCK.</p>
 
-        <input id="newPin" class="field" type="password"
-          inputmode="numeric" maxlength="6"
-          placeholder="ENTER 4–6 DIGIT PIN">
+        <input id="newPin" class="field" type="password" inputmode="numeric" maxlength="6" placeholder="ENTER 4–6 DIGIT PIN">
 
         <button class="action-btn" onclick="setPin()">SET PIN</button>
         <button class="action-btn" onclick="removePin()">REMOVE PIN</button>
@@ -556,7 +550,6 @@ h1,h2,h3 {
         <button class="action-btn" onclick="deletePages()">DELETE DIARY PAGES</button>
         <button class="action-btn" onclick="deleteLetters()">DELETE LETTERS</button>
       </div>
-
     </div>
   </div>
 
@@ -565,7 +558,6 @@ h1,h2,h3 {
     <button class="nav-btn" onclick="openSection('letters')" aria-label="Letters">♡</button>
     <button class="nav-btn" onclick="openSection('settings')" aria-label="Settings">⚙</button>
   </div>
-
 </div>
 
 <div id="pinOverlay">
@@ -573,9 +565,7 @@ h1,h2,h3 {
     <h2 class="section-title">WELCOME BACK</h2>
     <p class="muted">ENTER YOUR PIN TO CONTINUE.</p>
 
-    <input id="pinInput" class="field"
-      type="password" inputmode="numeric"
-      maxlength="6" placeholder="PIN">
+    <input id="pinInput" class="field" type="password" inputmode="numeric" maxlength="6" placeholder="PIN">
 
     <button class="action-btn" onclick="checkPin()">UNLOCK</button>
     <p id="pinError" class="muted"></p>
@@ -594,23 +584,38 @@ let noticeTimer = null;
 
 function notify(message) {
   const box=$("notice");
-  box.textContent=message;
+
+  const successMessages=[
+    "YOUR DIARY HAS BEEN SAVED.",
+    "YOUR LETTER HAS BEEN SAVED.",
+    "BACKUP CREATED. KEEP THE FILE SAFE.",
+    "BACKUP RESTORED SUCCESSFULLY.",
+    "PIN HAS BEEN SET.",
+    "PIN REMOVED.",
+    "LETTER DELETED.",
+    "DIARY PAGES DELETED.",
+    "LETTERS DELETED."
+  ];
+
+  const isSaved=successMessages.includes(message);
+
+  box.textContent=isSaved ? "SAVED" : message;
+  box.classList.toggle("saved",isSaved);
   box.style.display="block";
 
   clearTimeout(noticeTimer);
+
   noticeTimer=setTimeout(()=>{
     box.style.display="none";
-  },2800);
+  },2200);
 }
 
 /* SAFE STORAGE */
 
-function readStorage(key, fallback) {
+function readStorage(key,fallback) {
   const raw=localStorage.getItem(key);
 
-  if (raw===null) {
-    return {ok:true,value:fallback};
-  }
+  if (raw===null) return {ok:true,value:fallback};
 
   try {
     return {ok:true,value:JSON.parse(raw)};
@@ -656,11 +661,8 @@ function getDiaries() {
     return null;
   }
 
-  if (Array.isArray(result.value)) {
-    return result.value;
-  }
+  if (Array.isArray(result.value)) return result.value;
 
-  // Only migrate old data when the new key does not exist.
   if (result.value!==null) {
     notify("DIARY DATA FORMAT IS INVALID. PLEASE RESTORE A BACKUP.");
     return null;
@@ -680,9 +682,7 @@ function getDiaries() {
     pages:[typeof text==="string"?text:""]
   }));
 
-  if (diaries.length && !writeStorage("diaryBooks",diaries)) {
-    return null;
-  }
+  if (diaries.length && !writeStorage("diaryBooks",diaries)) return null;
 
   return diaries;
 }
@@ -1006,9 +1006,7 @@ function deleteDiaryPage(index) {
 
   diary.pages.splice(index,1);
 
-  if (diary.pages.length===0) {
-    diary.pages=[""];
-  }
+  if (diary.pages.length===0) diary.pages=[""];
 
   if (!saveDiaries(diaries)) return;
 
@@ -1343,7 +1341,6 @@ function restoreAllData(event) {
         return;
       }
 
-      // Keep current values so a failed restore can be rolled back.
       const oldBooks=localStorage.getItem("diaryBooks");
       const oldLetters=localStorage.getItem("diaryLetters");
 
@@ -1477,4 +1474,3 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
-
