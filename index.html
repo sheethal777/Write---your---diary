@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WRITE YOUR DAY</title>
-  <link rel="manifest" href="manifest.json">
+
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
@@ -54,8 +56,6 @@ h1,h2,h3 {
   letter-spacing:.5px;
 }
 
-/* INTRO */
-
 #intro {
   min-height:100vh;
   display:flex;
@@ -77,8 +77,6 @@ h1,h2,h3 {
   border-radius:3px;
   font-size:15px;
 }
-
-/* HOME */
 
 #app {
   display:none;
@@ -129,8 +127,6 @@ h1,h2,h3 {
   margin:0;
 }
 
-/* NAVIGATION */
-
 .bottom-nav {
   position:fixed;
   bottom:0;
@@ -152,8 +148,6 @@ h1,h2,h3 {
 }
 
 .nav-btn.active { color:var(--accent); }
-
-/* INNER PAGES */
 
 #subpage {
   display:none;
@@ -180,8 +174,6 @@ h1,h2,h3 {
   font-size:15px;
   margin:0 0 17px;
 }
-
-/* WRITING */
 
 .editor {
   display:block;
@@ -249,8 +241,6 @@ h1,h2,h3 {
   font-size:14px;
 }
 
-/* SAVED DIARY CARDS */
-
 .pages-list {
   margin-top:18px;
   display:grid;
@@ -275,9 +265,7 @@ h1,h2,h3 {
   margin:0;
 }
 
-.page-card:active {
-  border-color:var(--accent);
-}
+.page-card:active { border-color:var(--accent); }
 
 .diary-page {
   border-bottom:1px solid var(--border);
@@ -325,8 +313,6 @@ h1,h2,h3 {
   font-size:16px;
 }
 
-/* SETTINGS */
-
 .setting-group {
   padding:13px 0;
   border-bottom:1px solid var(--border);
@@ -350,8 +336,6 @@ h1,h2,h3 {
   background:rgba(217,170,185,.12);
 }
 
-/* PIN */
-
 #pinOverlay {
   display:none;
   position:fixed;
@@ -372,6 +356,22 @@ h1,h2,h3 {
 .pin-box input {
   text-align:center;
   letter-spacing:5px;
+}
+
+#notice {
+  display:none;
+  position:fixed;
+  bottom:75px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--text);
+  color:var(--bg);
+  padding:11px 17px;
+  border-radius:3px;
+  z-index:30;
+  max-width:90%;
+  text-align:center;
+  font-size:14px;
 }
 
 @media(min-width:700px) {
@@ -417,11 +417,7 @@ h1,h2,h3 {
 
     <button class="back-btn" onclick="goHome()">← BACK</button>
 
-    <!-- PAGES -->
-
     <div id="pagesArea" style="display:none">
-
-      <!-- DIARY LIST -->
 
       <div id="diaryListArea">
         <h2 class="section-title">YOUR DIARIES</h2>
@@ -432,8 +428,6 @@ h1,h2,h3 {
 
         <div id="pagesList" class="pages-list"></div>
       </div>
-
-      <!-- DIARY WRITING -->
 
       <div id="diaryEditorArea" style="display:none">
 
@@ -457,10 +451,7 @@ h1,h2,h3 {
         </button>
 
       </div>
-
     </div>
-
-    <!-- LETTERS -->
 
     <div id="lettersArea" style="display:none">
       <h2 class="section-title">LETTERS</h2>
@@ -482,8 +473,6 @@ h1,h2,h3 {
       <h2 class="section-title" style="margin-top:25px">YOUR LETTERS</h2>
       <div id="lettersList"></div>
     </div>
-
-    <!-- RECAP -->
 
     <div id="recapArea" style="display:none">
       <h2 class="section-title">MY RECAP</h2>
@@ -507,8 +496,6 @@ h1,h2,h3 {
       <div id="recapResults"></div>
     </div>
 
-    <!-- SETTINGS -->
-
     <div id="settingsArea" style="display:none">
       <h2 class="section-title">SETTINGS</h2>
 
@@ -531,9 +518,37 @@ h1,h2,h3 {
       </div>
 
       <div class="setting-group">
-        <h3>EXPORT</h3>
-        <p class="muted">ONLY LETTERS WILL BE EXPORTED. DIARY PAGES WILL NOT BE INCLUDED.</p>
-        <button class="action-btn" onclick="exportLetters()">EXPORT LETTERS</button>
+        <h3>BACKUP & RESTORE</h3>
+        <p class="muted">
+          BACK UP YOUR DIARIES AND LETTERS TO KEEP A COPY SAFE.
+        </p>
+
+        <button class="action-btn" onclick="backupAllData()">
+          BACK UP EVERYTHING
+        </button>
+
+        <button class="action-btn"
+          onclick="$('restoreFile').click()">
+          RESTORE BACKUP
+        </button>
+
+        <input type="file" id="restoreFile"
+          accept=".json,application/json"
+          style="display:none"
+          onchange="restoreAllData(event)">
+      </div>
+
+      <div class="setting-group">
+        <h3>PIN LOCK</h3>
+        <p class="muted">SET A PIN FOR A BASIC APP LOCK.</p>
+
+        <input id="newPin" class="field" type="password"
+          inputmode="numeric" maxlength="6"
+          placeholder="ENTER 4–6 DIGIT PIN">
+
+        <button class="action-btn" onclick="setPin()">SET PIN</button>
+        <button class="action-btn" onclick="removePin()">REMOVE PIN</button>
+        <button class="action-btn" onclick="lockNow()">LOCK NOW</button>
       </div>
 
       <div class="setting-group">
@@ -542,18 +557,7 @@ h1,h2,h3 {
         <button class="action-btn" onclick="deleteLetters()">DELETE LETTERS</button>
       </div>
 
-      <div class="setting-group">
-        <h3>PIN LOCK</h3>
-        <p class="muted">SET A PIN FOR A BASIC APP LOCK.</p>
-        <input id="newPin" class="field" type="password"
-          inputmode="numeric" maxlength="6"
-          placeholder="ENTER 4–6 DIGIT PIN">
-        <button class="action-btn" onclick="setPin()">SET PIN</button>
-        <button class="action-btn" onclick="removePin()">REMOVE PIN</button>
-        <button class="action-btn" onclick="lockNow()">LOCK NOW</button>
-      </div>
     </div>
-
   </div>
 
   <div class="bottom-nav">
@@ -568,18 +572,64 @@ h1,h2,h3 {
   <div class="pin-box">
     <h2 class="section-title">WELCOME BACK</h2>
     <p class="muted">ENTER YOUR PIN TO CONTINUE.</p>
+
     <input id="pinInput" class="field"
       type="password" inputmode="numeric"
       maxlength="6" placeholder="PIN">
+
     <button class="action-btn" onclick="checkPin()">UNLOCK</button>
     <p id="pinError" class="muted"></p>
   </div>
 </div>
 
+<div id="notice" role="status"></div>
+
 <script>
 const $ = id => document.getElementById(id);
 
 let currentDiaryId = null;
+let noticeTimer = null;
+
+/* NOTIFICATIONS */
+
+function notify(message) {
+  const box=$("notice");
+  box.textContent=message;
+  box.style.display="block";
+
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>{
+    box.style.display="none";
+  },2800);
+}
+
+/* SAFE STORAGE */
+
+function readStorage(key, fallback) {
+  const raw=localStorage.getItem(key);
+
+  if (raw===null) {
+    return {ok:true,value:fallback};
+  }
+
+  try {
+    return {ok:true,value:JSON.parse(raw)};
+  } catch(error) {
+    console.error("Storage data could not be read:",key,error);
+    return {ok:false,value:null};
+  }
+}
+
+function writeStorage(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+    return true;
+  } catch(error) {
+    console.error("Storage write failed:",key,error);
+    notify("SAVE FAILED. PLEASE BACK UP YOUR DATA AND CHECK STORAGE.");
+    return false;
+  }
+}
 
 /* DATE */
 
@@ -599,34 +649,74 @@ function formatDate(date) {
 /* DIARY STORAGE */
 
 function getDiaries() {
-  try {
-    let diaries=JSON.parse(localStorage.getItem("diaryBooks") || "null");
+  const result=readStorage("diaryBooks",null);
 
-    if (Array.isArray(diaries)) return diaries;
-
-    // Keep and migrate the old diary pages.
-    const oldPages=JSON.parse(localStorage.getItem("diaryPages") || "{}");
-
-    diaries=Object.entries(oldPages).map(([date,text],index)=>({
-      id:"old-"+date+"-"+index,
-      date:date,
-      pages:[text || ""]
-    }));
-
-    localStorage.setItem("diaryBooks",JSON.stringify(diaries));
-    return diaries;
-
-  } catch {
-    return [];
+  if (!result.ok) {
+    notify("DIARY DATA COULD NOT BE READ. DO NOT DELETE APP DATA.");
+    return null;
   }
+
+  if (Array.isArray(result.value)) {
+    return result.value;
+  }
+
+  // Only migrate old data when the new key does not exist.
+  if (result.value!==null) {
+    notify("DIARY DATA FORMAT IS INVALID. PLEASE RESTORE A BACKUP.");
+    return null;
+  }
+
+  const oldResult=readStorage("diaryPages",{});
+
+  if (!oldResult.ok) {
+    notify("OLD DIARY DATA COULD NOT BE READ.");
+    return null;
+  }
+
+  const oldPages=oldResult.value;
+  const diaries=Object.entries(oldPages).map(([date,text],index)=>({
+    id:"old-"+date+"-"+index,
+    date:date,
+    pages:[typeof text==="string"?text:""]
+  }));
+
+  if (diaries.length && !writeStorage("diaryBooks",diaries)) {
+    return null;
+  }
+
+  return diaries;
 }
 
 function saveDiaries(diaries) {
-  localStorage.setItem("diaryBooks",JSON.stringify(diaries));
+  return writeStorage("diaryBooks",diaries);
 }
 
 function getCurrentDiary() {
-  return getDiaries().find(d=>d.id===currentDiaryId);
+  const diaries=getDiaries();
+  if (!diaries) return null;
+  return diaries.find(d=>d.id===currentDiaryId) || null;
+}
+
+/* LETTER STORAGE */
+
+function getLetters() {
+  const result=readStorage("diaryLetters",[]);
+
+  if (!result.ok) {
+    notify("LETTER DATA COULD NOT BE READ. DO NOT DELETE APP DATA.");
+    return null;
+  }
+
+  if (!Array.isArray(result.value)) {
+    notify("LETTER DATA FORMAT IS INVALID. PLEASE RESTORE A BACKUP.");
+    return null;
+  }
+
+  return result.value;
+}
+
+function saveLetters(letters) {
+  return writeStorage("diaryLetters",letters);
 }
 
 /* APP */
@@ -642,7 +732,7 @@ function enterApp() {
 }
 
 function checkPin() {
-  if ($("pinInput").value === localStorage.getItem("diaryPin")) {
+  if ($("pinInput").value===localStorage.getItem("diaryPin")) {
     $("pinOverlay").style.display="none";
     $("app").style.display="block";
     $("pinInput").value="";
@@ -662,12 +752,13 @@ function openSection(section) {
     $(id).style.display="none";
   });
 
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.remove("active");
+  });
 
   if (section==="pages") {
     $("pagesArea").style.display="block";
     document.querySelectorAll(".nav-btn")[0].classList.add("active");
-
     showDiaryList();
   }
 
@@ -691,7 +782,7 @@ function openSection(section) {
 
 function goHome() {
   if ($("diaryEditorArea").style.display!=="none") {
-    saveDiaryData();
+    if (!saveDiaryData()) return;
     showDiaryList();
   }
 
@@ -712,6 +803,11 @@ function renderDiaries() {
   const diaries=getDiaries();
 
   list.innerHTML="";
+
+  if (diaries===null) {
+    list.textContent="DIARY DATA COULD NOT BE LOADED. PLEASE RESTORE A BACKUP.";
+    return;
+  }
 
   if (!diaries.length) {
     list.textContent="NO DIARIES YET.";
@@ -739,7 +835,8 @@ function addNewDiary() {
   const today=dateString(new Date());
   const diaries=getDiaries();
 
-  // One diary for each day.
+  if (!diaries) return;
+
   const existing=diaries.find(d=>d.date===today);
 
   if (existing) {
@@ -754,7 +851,8 @@ function addNewDiary() {
   };
 
   diaries.push(diary);
-  saveDiaries(diaries);
+
+  if (!saveDiaries(diaries)) return;
 
   openDiary(diary.id);
 }
@@ -762,6 +860,14 @@ function addNewDiary() {
 /* OPEN DIARY */
 
 function openDiary(id) {
+  const diaries=getDiaries();
+  if (!diaries) return;
+
+  if (!diaries.some(d=>d.id===id)) {
+    notify("THIS DIARY COULD NOT BE FOUND.");
+    return;
+  }
+
   currentDiaryId=id;
 
   $("diaryListArea").style.display="none";
@@ -781,9 +887,9 @@ function renderDiaryEditor() {
   const container=$("pageSheets");
   container.innerHTML="";
 
-  if (!diary.pages || diary.pages.length===0) {
-    diary.pages=[""];
-    saveDiaries(getDiaries());
+  if (!Array.isArray(diary.pages) || diary.pages.length===0) {
+    notify("THIS DIARY HAS NO PAGES.");
+    return;
   }
 
   diary.pages.forEach((page,index)=>{
@@ -819,34 +925,36 @@ function renderDiaryEditor() {
   });
 }
 
-/* SAVE WRITING AUTOMATICALLY */
+/* AUTOMATIC SAVING */
 
 function updateDiaryPage(index,value) {
   const diaries=getDiaries();
-  const diary=diaries.find(d=>d.id===currentDiaryId);
+  if (!diaries) return false;
 
-  if (!diary) return;
+  const diary=diaries.find(d=>d.id===currentDiaryId);
+  if (!diary) return false;
 
   diary.pages[index]=value;
-  saveDiaries(diaries);
+  return saveDiaries(diaries);
 }
 
 /* SAVE DIARY */
 
 function saveDiary(closeAfter=false) {
-  saveDiaryData();
+  if (!saveDiaryData()) return;
 
   if (closeAfter) {
     showDiaryList();
-    alert("YOUR DIARY HAS BEEN SAVED.");
+    notify("YOUR DIARY HAS BEEN SAVED.");
   }
 }
 
 function saveDiaryData() {
   const diaries=getDiaries();
-  const diary=diaries.find(d=>d.id===currentDiaryId);
+  if (!diaries) return false;
 
-  if (!diary) return;
+  const diary=diaries.find(d=>d.id===currentDiaryId);
+  if (!diary) return false;
 
   const editors=$("pageSheets").querySelectorAll("textarea");
 
@@ -854,21 +962,23 @@ function saveDiaryData() {
     diary.pages[index]=editor.value;
   });
 
-  saveDiaries(diaries);
+  return saveDiaries(diaries);
 }
 
 /* ADD PAGE */
 
 function addNewPage() {
-  saveDiaryData();
+  if (!saveDiaryData()) return;
 
   const diaries=getDiaries();
-  const diary=diaries.find(d=>d.id===currentDiaryId);
+  if (!diaries) return;
 
+  const diary=diaries.find(d=>d.id===currentDiaryId);
   if (!diary) return;
 
   diary.pages.push("");
-  saveDiaries(diaries);
+
+  if (!saveDiaries(diaries)) return;
 
   renderDiaryEditor();
 
@@ -886,21 +996,22 @@ function addNewPage() {
 function deleteDiaryPage(index) {
   if (!confirm("DELETE THIS PAGE?")) return;
 
-  saveDiaryData();
+  if (!saveDiaryData()) return;
 
   const diaries=getDiaries();
-  const diary=diaries.find(d=>d.id===currentDiaryId);
+  if (!diaries) return;
 
+  const diary=diaries.find(d=>d.id===currentDiaryId);
   if (!diary) return;
 
   diary.pages.splice(index,1);
 
-  // Keep one empty page if all pages are deleted.
   if (diary.pages.length===0) {
     diary.pages=[""];
   }
 
-  saveDiaries(diaries);
+  if (!saveDiaries(diaries)) return;
+
   renderDiaryEditor();
 }
 
@@ -909,23 +1020,18 @@ function deleteDiaryPage(index) {
 function deleteCurrentDiary() {
   if (!confirm("PERMANENTLY DELETE THIS ENTIRE DIARY?")) return;
 
-  const diaries=getDiaries().filter(d=>d.id!==currentDiaryId);
+  const diaries=getDiaries();
+  if (!diaries) return;
 
-  saveDiaries(diaries);
+  const remaining=diaries.filter(d=>d.id!==currentDiaryId);
+
+  if (!saveDiaries(remaining)) return;
+
   currentDiaryId=null;
-
   showDiaryList();
 }
 
 /* LETTERS */
-
-function getLetters() {
-  try {
-    return JSON.parse(localStorage.getItem("diaryLetters") || "[]");
-  } catch {
-    return [];
-  }
-}
 
 function saveLetter() {
   const title=$("letterTitle").value.trim() || "UNTITLED LETTER";
@@ -943,16 +1049,23 @@ function saveLetter() {
   }
 
   const letters=getLetters();
-  letters.push({id:Date.now(),title,content,date});
+  if (!letters) return;
 
-  localStorage.setItem("diaryLetters",JSON.stringify(letters));
+  letters.push({
+    id:Date.now(),
+    title,
+    content,
+    date
+  });
+
+  if (!saveLetters(letters)) return;
 
   $("letterTitle").value="";
   $("letterContent").value="";
   $("unlockDate").value="";
 
   renderLetters();
-  alert("YOUR LETTER HAS BEEN SAVED.");
+  notify("YOUR LETTER HAS BEEN SAVED.");
 }
 
 function renderLetters() {
@@ -961,6 +1074,11 @@ function renderLetters() {
   const list=$("lettersList");
 
   list.innerHTML="";
+
+  if (letters===null) {
+    list.textContent="LETTERS COULD NOT BE LOADED. PLEASE RESTORE A BACKUP.";
+    return;
+  }
 
   if (!letters.length) {
     list.textContent="NO LETTERS YET.";
@@ -974,7 +1092,7 @@ function renderLetters() {
     card.className="letter-card";
 
     const heading=document.createElement("h3");
-    heading.textContent=letter.title.toUpperCase();
+    heading.textContent=(letter.title || "UNTITLED LETTER").toUpperCase();
 
     const date=document.createElement("p");
     date.className="muted";
@@ -998,8 +1116,8 @@ function renderLetters() {
     remove.className="action-btn";
     remove.textContent="DELETE";
     remove.onclick=()=>deleteLetter(letter.id);
-    card.append(remove);
 
+    card.append(remove);
     list.append(card);
   });
 }
@@ -1007,11 +1125,13 @@ function renderLetters() {
 function deleteLetter(id) {
   if (!confirm("DELETE THIS LETTER?")) return;
 
-  localStorage.setItem("diaryLetters",JSON.stringify(
-    getLetters().filter(letter=>letter.id!==id)
-  ));
+  const letters=getLetters();
+  if (!letters) return;
+
+  if (!saveLetters(letters.filter(letter=>letter.id!==id))) return;
 
   renderLetters();
+  notify("LETTER DELETED.");
 }
 
 /* RECAP */
@@ -1025,6 +1145,11 @@ function showRecap() {
   const diaries=getDiaries();
   const results=$("recapResults");
   results.innerHTML="";
+
+  if (!diaries) {
+    results.textContent="DIARY DATA COULD NOT BE LOADED.";
+    return;
+  }
 
   const type=$("recapType").value;
   const today=new Date();
@@ -1066,11 +1191,10 @@ function showRecap() {
 
     const heading=document.createElement("h3");
     heading.textContent=formatDate(diary.date);
-
     card.append(heading);
 
-    diary.pages.forEach((text,index)=>{
-      if (!text.trim()) return;
+    diary.pages.forEach(text=>{
+      if (!text || !text.trim()) return;
 
       const content=document.createElement("p");
       content.className="saved-text";
@@ -1124,34 +1248,139 @@ function refreshSettings() {
   const themeIndex=theme==="dark"?1:0;
   const sizeIndex={"17px":0,"19px":1,"23px":2}[size];
 
-  groups[1]?.querySelectorAll(".option-btn")[themeIndex]?.classList.add("selected");
-  groups[2]?.querySelectorAll(".option-btn")[sizeIndex]?.classList.add("selected");
   groups[0]?.querySelector(".option-btn")?.classList.add("selected");
+  groups[1]?.querySelectorAll(".option-btn")[themeIndex]?.classList.add("selected");
+
+  if (sizeIndex!==undefined) {
+    groups[2]?.querySelectorAll(".option-btn")[sizeIndex]?.classList.add("selected");
+  }
 }
 
-/* EXPORT */
+/* BACKUP EVERYTHING */
 
-function exportLetters() {
+function backupAllData() {
+  const diaries=getDiaries();
   const letters=getLetters();
 
-  if (!letters.length) {
-    alert("YOU DON'T HAVE ANY LETTERS TO EXPORT.");
+  if (diaries===null || letters===null) {
+    alert("BACKUP COULD NOT BE CREATED BECAUSE SOME DATA COULD NOT BE READ. DO NOT DELETE APP DATA.");
     return;
   }
 
-  const content=letters.map(letter=>
-    `${letter.title}\nUNLOCK DATE: ${letter.date}\n\n${letter.content}\n\n----------------------\n`
-  ).join("\n");
+  const backup={
+    appName:"WRITE YOUR DAY",
+    backupVersion:1,
+    createdAt:new Date().toISOString(),
+    diaries:diaries,
+    letters:letters
+  };
 
-  const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+  const blob=new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
+  );
+
   const url=URL.createObjectURL(blob);
   const link=document.createElement("a");
 
   link.href=url;
-  link.download="My-Letters.txt";
-  link.click();
+  link.download="WRITE-YOUR-DAY-BACKUP-"+dateString(new Date())+".json";
 
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+
+  notify("BACKUP CREATED. KEEP THE FILE SAFE.");
+}
+
+/* RESTORE BACKUP */
+
+function restoreAllData(event) {
+  const file=event.target.files[0];
+
+  if (!file) return;
+
+  const reader=new FileReader();
+
+  reader.onload=function() {
+    try {
+      const backup=JSON.parse(reader.result);
+
+      if (
+        backup.appName!=="WRITE YOUR DAY" ||
+        !Array.isArray(backup.diaries) ||
+        !Array.isArray(backup.letters)
+      ) {
+        throw new Error("Invalid backup file.");
+      }
+
+      const validDiaries=backup.diaries.every(diary=>
+        diary &&
+        typeof diary.id==="string" &&
+        typeof diary.date==="string" &&
+        Array.isArray(diary.pages) &&
+        diary.pages.every(page=>typeof page==="string")
+      );
+
+      const validLetters=backup.letters.every(letter=>
+        letter &&
+        (typeof letter.id==="string" || typeof letter.id==="number") &&
+        typeof letter.title==="string" &&
+        typeof letter.content==="string" &&
+        typeof letter.date==="string"
+      );
+
+      if (!validDiaries || !validLetters) {
+        throw new Error("Backup contents are invalid.");
+      }
+
+      if (!confirm(
+        "RESTORE THIS BACKUP? YOUR CURRENT DIARIES AND LETTERS WILL BE REPLACED."
+      )) {
+        event.target.value="";
+        return;
+      }
+
+      // Keep current values so a failed restore can be rolled back.
+      const oldBooks=localStorage.getItem("diaryBooks");
+      const oldLetters=localStorage.getItem("diaryLetters");
+
+      try {
+        localStorage.setItem("diaryBooks",JSON.stringify(backup.diaries));
+        localStorage.setItem("diaryLetters",JSON.stringify(backup.letters));
+      } catch(error) {
+        if (oldBooks===null) localStorage.removeItem("diaryBooks");
+        else localStorage.setItem("diaryBooks",oldBooks);
+
+        if (oldLetters===null) localStorage.removeItem("diaryLetters");
+        else localStorage.setItem("diaryLetters",oldLetters);
+
+        throw error;
+      }
+
+      currentDiaryId=null;
+      $("pageSheets").innerHTML="";
+      renderDiaries();
+      renderLetters();
+
+      notify("BACKUP RESTORED SUCCESSFULLY.");
+
+    } catch(error) {
+      console.error("Restore failed:",error);
+      alert("RESTORE FAILED. PLEASE SELECT A VALID WRITE YOUR DAY BACKUP.");
+    }
+
+    event.target.value="";
+  };
+
+  reader.onerror=function() {
+    alert("COULD NOT READ THE BACKUP FILE.");
+    event.target.value="";
+  };
+
+  reader.readAsText(file);
 }
 
 /* DELETE ALL DIARIES */
@@ -1167,7 +1396,7 @@ function deletePages() {
   $("recapResults").innerHTML="";
 
   showDiaryList();
-  alert("DIARY PAGES DELETED.");
+  notify("DIARY PAGES DELETED.");
 }
 
 function deleteLetters() {
@@ -1175,7 +1404,7 @@ function deleteLetters() {
 
   localStorage.removeItem("diaryLetters");
   renderLetters();
-  alert("LETTERS DELETED.");
+  notify("LETTERS DELETED.");
 }
 
 /* PIN */
@@ -1190,7 +1419,7 @@ function setPin() {
 
   localStorage.setItem("diaryPin",pin);
   $("newPin").value="";
-  alert("PIN HAS BEEN SET.");
+  notify("PIN HAS BEEN SET.");
 }
 
 function removePin() {
@@ -1205,7 +1434,7 @@ function removePin() {
 
   if (entered===existing) {
     localStorage.removeItem("diaryPin");
-    alert("PIN REMOVED.");
+    notify("PIN REMOVED.");
   } else {
     alert("INCORRECT PIN.");
   }
@@ -1218,7 +1447,7 @@ function lockNow() {
   }
 
   if ($("diaryEditorArea").style.display!=="none") {
-    saveDiaryData();
+    if (!saveDiaryData()) return;
   }
 
   $("app").style.display="none";
@@ -1229,18 +1458,23 @@ function lockNow() {
 
 (function init() {
   const theme=localStorage.getItem("diaryTheme") || "light";
-  const size=localStorage.getItem("diarySize") || "18px";
 
   document.body.classList.toggle("dark",theme==="dark");
-
   updateRecapDates();
 })();
-  if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
+
+/* SERVICE WORKER */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error=>{
+        console.error("Service worker registration failed:",error);
+      });
   });
-    }
+}
 </script>
 
 </body>
 </html>
+
